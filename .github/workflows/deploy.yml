@@ -24,6 +24,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -35,3 +37,15 @@ jobs:
           path: dist
       - id: deployment
         uses: actions/deploy-pages@v4
+      # Tell Naver (and other IndexNow engines) which pages changed, so they crawl them sooner.
+      - name: Notify search engines (IndexNow)
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          sleep 30  # give Pages a moment to serve the new files
+          if [ "${{ github.event_name }}" = "push" ] && [ -n "$BEFORE" ] && git cat-file -e "$BEFORE" 2>/dev/null; then
+            node scripts/indexnow.mjs --changed $(git diff --name-only "$BEFORE" "${{ github.sha }}" -- content/)
+          else
+            node scripts/indexnow.mjs
+          fi
