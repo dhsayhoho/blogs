@@ -164,6 +164,8 @@ ${posts.slice(0, 30).map((p) => `<item><title>${esc(p.title)}</title><link>${abs
 `);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`);
 fs.copyFileSync(path.join(ROOT, 'assets/style.css'), path.join(DIST, 'style.css'));
+// static/ holds files served as-is at the site root (search engine verification files, ads.txt, ...).
+if (fs.existsSync(path.join(ROOT, 'static'))) fs.cpSync(path.join(ROOT, 'static'), DIST, { recursive: true });
 if (config.adsenseClient) write('ads.txt', `google.com, ${config.adsenseClient.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 
 console.log(`Built ${posts.length} posts, ${pages.length} pages into dist/`);

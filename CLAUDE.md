@@ -7,6 +7,7 @@
 - `content/pages/`: 소개, 개인정보처리방침 같은 고정 페이지.
 - `content/topics.md`: 앞으로 쓸 주제 목록.
 - `site.config.json`: 사이트 이름, 주소, 카테고리, 검색엔진 인증 코드, 애드센스 ID.
+- `static/`: 사이트 맨 위 경로에 그대로 올라가는 파일 (검색엔진 소유 확인 파일 등). 지우지 않습니다.
 - `node scripts/check.mjs`: 글 규칙 점검. `node scripts/build.mjs`: 빌드.
 
 ## 매일 하는 일 (예약 작업)
