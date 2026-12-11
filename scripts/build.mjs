@@ -43,7 +43,10 @@ ${v.naver ? `<meta name="naver-site-verification" content="${esc(v.naver)}">` : 
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${abs(urlPath)}">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${abs('/og-image.png')}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="${esc(config.name)}" href="${link('/rss.xml')}">
 <link rel="stylesheet" href="${link('/style.css')}">
 ${config.adsenseClient ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(config.adsenseClient)}" crossorigin="anonymous"></script>` : ''}
@@ -102,7 +105,7 @@ ${related.length ? `<section class="related"><h2>함께 보면 좋은 글</h2><u
     title: p.title, description: p.description, urlPath, body, type: 'article',
     jsonLd: [{
       '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description,
-      datePublished: p.date, dateModified: modified, inLanguage: 'ko-KR', mainEntityOfPage: abs(urlPath),
+      datePublished: p.date, dateModified: modified, inLanguage: 'ko-KR', mainEntityOfPage: abs(urlPath), image: abs('/og-image.png'),
       author: { '@type': 'Organization', name: config.author }, publisher: { '@type': 'Organization', name: config.name },
       wordCount: plainText(p.body).length,
     }, breadcrumb([['홈', '/'], [p.category, `/category/${catSlug(p.category)}/`], [p.title, urlPath]])],

@@ -44,6 +44,19 @@ for (const p of posts) {
   if (p.expires && p.expires < today) warn(p, `expires(${p.expires})가 지났습니다 → 내용 갱신 또는 안내 문구 수정 필요`);
 }
 
+// Internal links: every post should link out to another post and be linked from one.
+if (posts.length > 1) {
+  const linksTo = new Map(posts.map((p) => [p.slug, new Set(
+    [...p.body.matchAll(/\]\(\/posts\/([^/)]+)\/?\)/g)].map((m) => m[1]).filter((s) => s !== p.slug),
+  )]));
+  for (const p of posts) {
+    if (linksTo.get(p.slug).size === 0) warn(p, '다른 글로 가는 링크가 없습니다 → 관련 글 링크 추가');
+    if (![...linksTo.values()].some((set) => set.has(p.slug))) warn(p, '다른 글에서 이 글로 오는 링크가 없습니다 → 관련 글 본문에 링크 추가');
+  }
+}
+
+if (!fs.existsSync(path.join(ROOT, 'static/og-image.png'))) errors.push('static/og-image.png(대표 이미지)가 없습니다');
+
 for (const f of ['content/pages/about.md', 'content/pages/privacy.md']) {
   if (!fs.existsSync(path.join(ROOT, f))) errors.push(`${f}가 없습니다`);
 }
