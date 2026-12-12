@@ -6,7 +6,7 @@
       "enabled": true,
       "kind": "gemini",
       "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
-      "model": "gemini-2.5-pro",
+      "model": "gemini-3.8-flash",
       "keyEnv": "GEMINI_API_KEY",
       "dailyTokenBudget": 200000,
       "maxOutputTokens": 8000
