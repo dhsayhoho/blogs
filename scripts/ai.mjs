@@ -75,18 +75,21 @@ if (used + need > p.dailyTokenBudget) {
 // In a Claude Code cloud session the network proxy injects the saved key for this host; the placeholder is replaced there.
 const key = process.env[p.keyEnv] || 'proxy-injected';
 
-async function call() {
+let searchSkipped = false;
+async function call(useSearch = !!roleCfg.googleSearch) {
   if (p.kind === 'gemini') {
     const body = {
       systemInstruction: { parts: [{ text: roleCfg.system }] },
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
       generationConfig: { maxOutputTokens: p.maxOutputTokens },
-      ...(roleCfg.googleSearch ? { tools: [{ google_search: {} }] } : {}),
+      ...(useSearch ? { tools: [{ google_search: {} }] } : {}),
     };
     const res = await fetch(`${p.baseUrl}/models/${p.model}:generateContent`, {
       method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body),
     });
     const j = await res.json().catch(() => ({}));
+    // Google Search grounding needs a paid plan; on the free tier it answers 429. Try once more without it.
+    if (res.status === 429 && useSearch) { searchSkipped = true; return call(false); }
     if (!res.ok) return { error: res.status, message: j.error?.message || res.statusText };
     const c = j.candidates?.[0];
     const text = (c?.content?.parts || []).map((x) => x.text || '').join('');
@@ -129,4 +132,4 @@ fs.writeFileSync(outFile, r.text);
 
 if (!r.text.trim()) report('fallback', `${p.label}이(가) 빈 결과를 돌려줬습니다 → Claude가 ${role} 역할을 직접 합니다`, r.tokens);
 if (r.truncated) report('partial', `${p.label}의 출력이 토큰 한도에서 끊겼습니다 → ${outFile}의 내용을 이어받아 Claude가 마무리합니다`, r.tokens);
-report('ok', `${p.label} 완료`, r.tokens);
+report('ok', `${p.label} 완료${searchSkipped ? ' (구글 검색 연동은 무료 등급 한도로 빠짐: 출처 URL은 Claude가 직접 찾아 확인)' : ''}`, r.tokens);
