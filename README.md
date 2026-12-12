@@ -2,13 +2,14 @@
 
 https://infonote-dd.github.io
 
-정부지원금·세금 환급·생활 혜택 정보 블로그. Claude가 매일 점검·노출 보완·새 글 초안을 PR로 올리고, 운영자가 머지하면 GitHub Pages에 게시됩니다.
+정부지원금·세금·금융·부동산·IT·신기술 정보 블로그. Claude가 지휘자로서 Gemini·GPT·Muse Spark에 조사·초안·노출 문구를 나눠 맡기고, 매일 새 글 2편을 PR로 올려 검사를 통과하면 직접 머지해 GitHub Pages에 게시합니다.
 
 ## 명령
 
 ```
 node scripts/check.mjs   # 글 규칙 점검
 node scripts/build.mjs   # dist/ 빌드
+node scripts/ai.mjs status   # 외부 AI별 오늘 토큰 사용량
 ```
 
 ## 구조
@@ -16,7 +17,13 @@ node scripts/build.mjs   # dist/ 빌드
 - `content/posts/`: 글, `content/pages/`: 고정 페이지, `content/topics.md`: 쓸 주제
 - `static/`: 사이트 맨 위에 그대로 올라가는 파일 (네이버 확인 파일, 대표 이미지)
 - `.claude/settings.json`: 글 파일을 고칠 때마다 점검을 자동 실행하는 훅
-- `CLAUDE.md`: 매일 작업 순서와 글·검색 노출 규칙
+- `CLAUDE.md`: 매일 작업 순서, 지휘 구조, 글·검색 노출 규칙
+- `ai.config.json`: 역할별 담당 AI, 모델, 하루 토큰 한도. `scripts/ai.mjs`가 한도를 지키며 호출하고, 키가 없거나 한도를 넘으면 Claude가 그 역할을 대신합니다
+- `site.config.json`의 `officialSources`: 카테고리별 공식 출처 도메인 (벗어나면 점검이 경고)
+
+## 외부 AI 키
+
+클라우드 환경의 네트워크 시크릿으로 저장합니다 (저장소나 채팅에 넣지 않습니다). 호스트: `generativelanguage.googleapis.com`(Gemini, 헤더 `x-goog-api-key`), `api.openai.com`(OpenAI, `Authorization: Bearer`). 로컬에서는 `GEMINI_API_KEY`, `OPENAI_API_KEY`, `MUSE_API_KEY` 환경 변수를 씁니다. 키가 없어도 모든 역할을 Claude가 대신하므로 작업은 멈추지 않습니다.
 
 ## 매일 운영
 
