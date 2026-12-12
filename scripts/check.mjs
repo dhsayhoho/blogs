@@ -22,6 +22,13 @@ for (const p of posts) {
   if (p.description && (p.description.length < 60 || p.description.length > 160)) warn(p, `설명 ${p.description.length}자 (권장 60~160자)`);
   if (!Array.isArray(p.sources) || p.sources.length === 0) err(p, '공식 출처(sources)가 하나 이상 있어야 합니다');
   else for (const s of p.sources) if (!/\|\s*https?:\/\//.test(s)) err(p, `출처 형식은 "이름 | URL": ${s}`);
+  if (Array.isArray(p.sources) && config.officialSources) {
+    const allowed = [...(config.officialSources['*'] || []), ...(config.officialSources[p.category] || [])];
+    for (const s of p.sources) {
+      const host = (s.match(/https?:\/\/([^/\s]+)/) || [])[1]?.toLowerCase();
+      if (host && !allowed.some((d) => host === d || host.endsWith(`.${d}`))) warn(p, `공식 출처 목록(site.config.json officialSources)에 없는 출처: ${host} → 공식 출처로 바꾸거나 목록에 추가`);
+    }
+  }
 
   const text = plainText(p.body);
   if (text.length < 1500) err(p, `본문이 너무 짧습니다 (${text.length}자, 최소 1500자)`);

@@ -1,6 +1,6 @@
 {
   "name": "혜택노트",
-  "tagline": "놓치기 쉬운 정부지원금·세금 환급·생활 혜택을 공식 자료로 정리합니다",
+  "tagline": "정부지원금·세금·금융·부동산·IT 정보를 공식 자료로 정리합니다",
   "url": "https://infonote-dd.github.io",
   "lang": "ko",
   "author": "혜택노트 편집부",
@@ -8,12 +8,84 @@
   "categories": {
     "정부지원금": "support",
     "세금·환급": "tax",
-    "생활정보": "life"
+    "생활정보": "life",
+    "금융": "finance",
+    "부동산": "realestate",
+    "IT·디지털": "it",
+    "신기술": "tech"
   },
   "verification": {
     "google": "nzNtYBsGcbdULXJ3GnPqS_pqalNzwXmKnDY_n_vUy-w",
     "naver": "17bf9fdf5b050559c3577518e9eca09f0252155d"
   },
   "adsenseClient": "",
-  "indexnowKey": "36c2f47160fe2538519af7df4473f09f"
+  "indexnowKey": "36c2f47160fe2538519af7df4473f09f",
+  "officialSources": {
+    "_comment": "카테고리별로 근거로 인정하는 공식 출처 도메인. 여기에 없는 출처를 쓰면 check.mjs가 경고합니다. go.kr·or.kr 공공기관과 law.go.kr은 모든 카테고리에서 인정합니다.",
+    "*": [
+      "gov.kr",
+      "go.kr",
+      "law.go.kr",
+      "korea.kr"
+    ],
+    "정부지원금": [
+      "or.kr"
+    ],
+    "세금·환급": [
+      "nts.go.kr",
+      "hometax.go.kr",
+      "wetax.go.kr"
+    ],
+    "생활정보": [
+      "or.kr"
+    ],
+    "금융": [
+      "fss.or.kr",
+      "fsc.go.kr",
+      "bok.or.kr",
+      "kinfa.or.kr",
+      "kdic.or.kr",
+      "kfb.or.kr",
+      "kofia.or.kr",
+      "kcredit.or.kr",
+      "fine.fss.or.kr"
+    ],
+    "부동산": [
+      "molit.go.kr",
+      "applyhome.co.kr",
+      "lh.or.kr",
+      "khug.or.kr",
+      "hf.go.kr",
+      "nhuf.molit.go.kr",
+      "iros.go.kr",
+      "reb.or.kr"
+    ],
+    "IT·디지털": [
+      "msit.go.kr",
+      "kisa.or.kr",
+      "pipc.go.kr",
+      "kcc.go.kr",
+      "smartchoice.or.kr",
+      "msafer.or.kr",
+      "nia.or.kr"
+    ],
+    "신기술": [
+      "msit.go.kr",
+      "nia.or.kr",
+      "ev.or.kr",
+      "kotsa.or.kr",
+      "kipo.go.kr",
+      "or.kr",
+      "openai.com",
+      "blog.google",
+      "ai.google.dev",
+      "anthropic.com",
+      "apple.com",
+      "samsung.com",
+      "microsoft.com",
+      "about.fb.com",
+      "ai.meta.com",
+      "nvidia.com"
+    ]
+  }
 }
