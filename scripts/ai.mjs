@@ -64,6 +64,8 @@ const report = (status, reason, tokens = 0) => {
   process.exit(status === 'ok' ? 0 : status === 'partial' ? 4 : 3);
 };
 
+if (name === 'claude') report('fallback', `${role} 역할은 Claude가 맡습니다 (ai.config.json) → Claude가 직접 합니다`);
+
 if (!p || !p.enabled || !p.baseUrl || !p.model) report('fallback', `${p?.label || name}이(가) 꺼져 있거나 설정되지 않았습니다 → Claude가 ${role} 역할을 직접 합니다`);
 
 const prompt = fs.readFileSync(inFile, 'utf8');
