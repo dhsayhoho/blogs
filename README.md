@@ -2,7 +2,7 @@
 
 https://infonote-dd.github.io
 
-정부지원금·세금·금융·부동산·IT·신기술 정보 블로그. Claude가 지휘자로서 Gemini·GPT·Muse Spark에 조사·초안·노출 문구를 나눠 맡기고, 매일 새 글 2편을 PR로 올려 검사를 통과하면 직접 머지해 GitHub Pages에 게시합니다.
+정부지원금·세금·금융·부동산·IT·신기술 정보 블로그. Claude가 지휘자로서 Gemini(무료 등급)에 조사·노출 문구 후보를 맡기고, 매일 새 글 2편을 PR로 올려 검사를 통과하면 직접 머지해 GitHub Pages에 게시합니다.
 
 ## 명령
 
@@ -23,7 +23,7 @@ node scripts/ai.mjs status   # 외부 AI별 오늘 토큰 사용량
 
 ## 외부 AI 키
 
-클라우드 환경의 네트워크 시크릿으로 저장합니다 (저장소나 채팅에 넣지 않습니다). 호스트: `generativelanguage.googleapis.com`(Gemini, 헤더 `x-goog-api-key`), `api.openai.com`(OpenAI, `Authorization: Bearer`). 로컬에서는 `GEMINI_API_KEY`, `OPENAI_API_KEY`, `MUSE_API_KEY` 환경 변수를 씁니다. 키가 없어도 모든 역할을 Claude가 대신하므로 작업은 멈추지 않습니다.
+클라우드 환경의 네트워크 시크릿으로 저장합니다 (저장소나 채팅에 넣지 않습니다). Gemini: 호스트 `generativelanguage.googleapis.com`, 헤더 `x-goog-api-key`, 접두사 없음. 로컬에서는 `GEMINI_API_KEY` 환경 변수를 씁니다. 키가 없거나 한도를 넘어도 Claude가 대신하므로 작업은 멈추지 않습니다. GPT·Muse Spark는 유료라 꺼 두었습니다(`ai.config.json`).
 
 ## 매일 운영
 
